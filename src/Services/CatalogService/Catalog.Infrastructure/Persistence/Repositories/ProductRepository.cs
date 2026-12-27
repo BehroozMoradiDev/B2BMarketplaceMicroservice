@@ -22,7 +22,12 @@ namespace Catalog.Infrastructure.Persistence.Repositories
 
         public async Task<Product?> GetBySkuAsync(string sku, CancellationToken cancellationToken = default)
         {
-            return await _catalogDbContext.Products.FirstOrDefaultAsync(x => x.SKU == sku,cancellationToken);
+            return await _catalogDbContext.Products.FirstOrDefaultAsync(x => x.SKU == sku, cancellationToken);
+        }
+
+        public async Task<IReadOnlyList<Product>> GetByIdsAsync(IReadOnlyCollection<Guid> productIds, CancellationToken cancellationToken = default)
+        {
+            return await _catalogDbContext.Products.Where(x => productIds.Contains(x.Id)).ToListAsync(cancellationToken);
         }
     }
 }
